@@ -35,10 +35,20 @@ export default async function handler(req, res) {
     .lte("publish_at", new Date().toISOString())
     .maybeSingle();
 
+  // if (error || !d) {
+  //   res.writeHead(302, { Location: origin });
+  //   return res.end();
+  // }
+
   if (error || !d) {
-    res.writeHead(302, { Location: origin });
-    return res.end();
-  }
+  return res.status(200).json({
+    error: error?.message,
+    slug,
+    hasUrl: !!process.env.SUPABASE_URL,
+    hasKey: !!process.env.SUPABASE_ANON_KEY,
+    found: !!d,
+  });
+}
 
   const page = `${origin}/devotional/${d.slug}`; // must match your router path
   const title = esc(d.title);
