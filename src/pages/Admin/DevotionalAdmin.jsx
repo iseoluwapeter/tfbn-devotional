@@ -65,8 +65,11 @@ const HEADER_BUCKET = "devotional-images";
 const REFLECTION_BUCKET = "reflection-bucket";
 const MAX_IMAGE_MB = 5;
 
-// Extract the object path from a public URL so we can delete it later
-const storagePathFromUrl = (url = "", bucket) => {
+// Extract the object path from a public URL so we can delete it later.
+// Returns null when there is no URL (null/undefined/empty) or it doesn't
+// belong to the given bucket.
+const storagePathFromUrl = (url, bucket) => {
+  if (!url || typeof url !== "string") return null;
   const marker = `/object/public/${bucket}/`;
   const i = url.indexOf(marker);
   return i === -1 ? null : decodeURIComponent(url.slice(i + marker.length));
@@ -857,26 +860,40 @@ const DevotionalAdmin = () => {
 
   const confirmDelete = async () => {
     setDeleting(true);
+
+    // Both are null when the devotional has no image of that kind.
     const headerPath = storagePathFromUrl(toDelete.image_url, HEADER_BUCKET);
     const reflectionPath = storagePathFromUrl(
       toDelete.reflection_img,
       REFLECTION_BUCKET,
     );
+
     const { error } = await supabase
       .from("devotionals")
       .delete()
       .eq("id", toDelete.id);
-    setDeleting(false);
+
     if (error) {
+      setDeleting(false);
       notify(`Couldn’t delete: ${error.message}`);
-    } else {
+      setToDelete(null);
+      return;
+    }
+
+    // Image cleanup is secondary: the row is already gone, so a storage
+    // problem should never surface as a failed delete.
+    try {
       if (headerPath)
         await supabase.storage.from(HEADER_BUCKET).remove([headerPath]);
       if (reflectionPath)
         await supabase.storage.from(REFLECTION_BUCKET).remove([reflectionPath]);
-      notify("Devotional deleted.");
-      setRows((r) => r.filter((x) => x.id !== toDelete.id));
+    } catch (e) {
+      console.warn("Image cleanup failed after delete:", e);
     }
+
+    setDeleting(false);
+    notify("Devotional deleted.");
+    setRows((r) => r.filter((x) => x.id !== toDelete.id));
     setToDelete(null);
   };
 
