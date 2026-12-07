@@ -251,6 +251,9 @@ const DevotionalView = ({ devotional }) => {
 
   const meta = [readTime, theme, scripture].filter(Boolean);
   const hasReflection = question || prompt || prayer;
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, []);
 
   return (
     <article className="w-full font-['Inter',sans-serif]">

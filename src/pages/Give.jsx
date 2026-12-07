@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 
 const ACCOUNTS = [
   {
@@ -411,6 +411,9 @@ const CopyButton = ({ value, label }) => {
 };
 
 const Give = () => {
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, []);
   return (
     <section className="give" aria-labelledby="give-title">
       <style>{css}</style>

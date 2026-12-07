@@ -5,6 +5,7 @@ import DailyDevotional from "../components/DailyDevotional";
 import ScripturePause from "../components/ScripturePause";
 import ExploreBySeason from "../components/ExploreBySeason";
 import DailyRhythm from "../components/DailyRhythm";
+import ExploreDevotions from "../components/ExploreDevotions";
 
 const Home = () => {
   return (
@@ -12,7 +13,7 @@ const Home = () => {
       <Hero />
       <DailyDevotional />
       <ScripturePause />
-      {/* <ExploreBySeason /> */}
+      <ExploreDevotions />
       <DailyRhythm />
     </>
   );

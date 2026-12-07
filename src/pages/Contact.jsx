@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 
 const EMAIL = "contact@faithlifebelievers.org";
 const PHONE_DISPLAY = "+234 813 646 1117";
@@ -378,6 +378,10 @@ const ContactItem = ({ icon, label, value, href, copyValue }) => {
 };
 
 const Contact = () => {
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, []);
+
   return (
     <section className="contact" aria-labelledby="contact-title">
       <style>{css}</style>

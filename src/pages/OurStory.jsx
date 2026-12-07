@@ -1,4 +1,5 @@
 import React from "react";
+import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { FaArrowRight } from "react-icons/fa";
@@ -163,6 +164,10 @@ const Container = ({ children, className = "" }) => (
 
 /* ---------- Page ---------- */
 const OurStory = () => {
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, []);
+
   return (
     <main className="bg-white font-sans text-slate-600 antialiased">
       {/* 1. Hero */}

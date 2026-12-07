@@ -103,6 +103,10 @@ const useArchive = () => {
 const Archive = ({ todayHref = "/" }) => {
   const { devotionals, loading, error } = useArchive();
 
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, []);
+
   const [query, setQuery] = useState("");
   const [month, setMonth] = useState(ALL_MONTHS);
   const [page, setPage] = useState(1);
