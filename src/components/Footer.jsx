@@ -1,12 +1,11 @@
-import React from "react";
+import React, { useState, useCallback } from "react";
 import {
   FaTelegram,
   FaInstagram,
   FaFacebookF,
   FaYoutube,
-  FaXTwitter,
 } from "react-icons/fa6";
-import { logo } from "../assets";
+import AboutModal from "./AboutModal";
 
 const TELEGRAM_URL = "https://t.me/faithlifebn";
 const INSTAGRAM_URL = "https://instagram.com/faithlifebn";
@@ -18,27 +17,22 @@ const socialLinks = [
   { label: "Instagram", href: INSTAGRAM_URL, icon: FaInstagram },
   { label: "Facebook", href: FACEBOOK_URL, icon: FaFacebookF },
   { label: "YouTube", href: YOUTUBE_URL, icon: FaYoutube },
-  // { label: "X", href: X_URL, icon: FaXTwitter },
 ].filter((s) => s.href);
 
+// A link with `action` opens something in-page (button).
+// A link with `href` navigates (anchor).
 const defaultColumns = [
   {
     heading: "Explore",
     links: [
       { label: "Daily devotionals", href: "/archive" },
       { label: "Reading plans", href: "/plans" },
-      // {
-      //   label: "Sermons & Teachings",
-      //   href: TELEGRAM_URL || "/teachings",
-      //   external: Boolean(TELEGRAM_URL),
-      // },
     ],
   },
   {
-    heading: "About Faithlife Devotional",
+    heading: "Faithlife Devotional",
     links: [
-      // { label: "Our story", href: "/our-story" },
-      // { label: "What we believe", href: "/what-we-believe" },
+      { label: "About", action: "about" },
       { label: "Get in touch", href: "/contact" },
     ],
   },
@@ -62,23 +56,20 @@ const Footer = ({
   socials = socialLinks,
   legalLinks = defaultLegal,
 }) => {
+  const [aboutOpen, setAboutOpen] = useState(false);
+
+  const closeAbout = useCallback(() => setAboutOpen(false), []);
+
+  const actions = {
+    about: () => setAboutOpen(true),
+  };
+
   return (
     <footer className="w-full bg-white font-['Inter',sans-serif]">
       <div className="mx-auto w-full max-w-360 px-5 pb-6 pt-12 sm:px-8 lg:px-22 lg:pt-13">
         {/* top: brand + link columns */}
         <div className="flex flex-col gap-10 lg:flex-row lg:justify-between">
           <div>
-            {/* <a
-              href="/"
-              aria-label={`${brandName} home`}
-              className="inline-block rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-[#11117C] focus-visible:ring-offset-2"
-            >
-              <img
-                src={logo}
-                alt="faithlifebn"
-                className="h-9 w-auto md:h-10"
-              />
-            </a> */}
             <p className="mt-3 text-[14px] leading-6 text-neutral-500">
               {tagline}
             </p>
@@ -93,13 +84,24 @@ const Footer = ({
                 <ul className="mt-2.5 space-y-2.25">
                   {col.links.map((link) => (
                     <li key={link.label}>
-                      <a
-                        href={link.href}
-                        {...(link.external ? externalProps : {})}
-                        className={`text-[14px] leading-5.5 ${linkClass}`}
-                      >
-                        {link.label}
-                      </a>
+                      {link.action ? (
+                        <button
+                          type="button"
+                          onClick={actions[link.action]}
+                          aria-haspopup="dialog"
+                          className={`text-left text-[14px] leading-5.5 ${linkClass}`}
+                        >
+                          {link.label}
+                        </button>
+                      ) : (
+                        <a
+                          href={link.href}
+                          {...(link.external ? externalProps : {})}
+                          className={`text-[14px] leading-5.5 ${linkClass}`}
+                        >
+                          {link.label}
+                        </a>
+                      )}
                     </li>
                   ))}
                 </ul>
@@ -151,6 +153,14 @@ const Footer = ({
           </ul> */}
         </div>
       </div>
+
+      <AboutModal
+        open={aboutOpen}
+        onClose={closeAbout}
+        brandName={brandName}
+        tagline={tagline}
+        telegramUrl={TELEGRAM_URL}
+      />
     </footer>
   );
 };
