@@ -7,7 +7,7 @@ const ALL = "all";
 
 const PlanCard = ({ plan }) => (
   <article
-    className={`flex min-h-[280px] flex-col rounded-md p-7 ${
+    className={`flex min-h-70 flex-col rounded-md p-7 ${
       plan.accent === "warm" ? "bg-[#F1E6D8]" : "bg-[#ECECF5]"
     }`}
   >
@@ -37,7 +37,7 @@ const PlanCard = ({ plan }) => (
 );
 
 const CardSkeleton = () => (
-  <div className="min-h-[280px] animate-pulse rounded-md bg-[#ECECF5]" />
+  <div className="min-h-70 animate-pulse rounded-md bg-[#ECECF5]" />
 );
 
 const PlanLibrary = () => {

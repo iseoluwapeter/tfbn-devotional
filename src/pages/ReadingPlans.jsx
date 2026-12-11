@@ -114,7 +114,7 @@ const FeaturedPlan = ({ plan }) => (
         )}
       </p>
 
-      <h2 className="mt-6 max-w-sm break-words font-['Lora',serif] text-3xl font-normal leading-tight sm:text-4xl">
+      <h2 className="mt-6 max-w-sm wrap-break-word font-['Lora',serif] text-3xl font-normal leading-tight sm:text-4xl">
         {plan.title}
       </h2>
 
@@ -146,7 +146,7 @@ const FeaturedPlan = ({ plan }) => (
                 </>
               )}
             </p>
-            <p className="mt-1 break-words font-['Lora',serif] text-xl font-normal">
+            <p className="mt-1 wrap-break-word font-['Lora',serif] text-xl font-normal">
               {item.title}
             </p>
           </li>

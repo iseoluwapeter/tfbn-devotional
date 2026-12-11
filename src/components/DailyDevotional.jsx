@@ -116,7 +116,7 @@ const DailyDevotional = () => {
 
             <motion.h3
               variants={fade}
-              className="mt-5 line-clamp-3 max-w-xl break-words font-['Lora',serif] text-[30px] font-normal leading-[1.2] tracking-[-0.01em] text-[#11117C] sm:text-[34px] lg:text-[38px]"
+              className="mt-5 line-clamp-3 max-w-xl wrap-break-word font-['Lora',serif] text-[30px] font-normal leading-[1.2] tracking-[-0.01em] text-[#11117C] sm:text-[34px] lg:text-[38px]"
             >
               {title}
             </motion.h3>
@@ -124,7 +124,7 @@ const DailyDevotional = () => {
             {verse && (
               <motion.p
                 variants={fade}
-                className="mt-4 line-clamp-3 break-words font-['Lora',serif] text-[17px] leading-7 text-[#11117C] lg:text-[19px]"
+                className="mt-4 line-clamp-3 bwrap-break-word font-['Lora',serif] text-[17px] leading-7 text-[#11117C] lg:text-[19px]"
               >
                 {verse}
               </motion.p>
@@ -132,7 +132,7 @@ const DailyDevotional = () => {
 
             <motion.p
               variants={fade}
-              className="mt-4 line-clamp-3 max-w-165 break-words text-[15px] leading-6 text-neutral-500 lg:text-[16px]"
+              className="mt-4 line-clamp-3 max-w-165 wrap-break-word text-[15px] leading-6 text-neutral-500 lg:text-[16px]"
             >
               {excerpt}
             </motion.p>

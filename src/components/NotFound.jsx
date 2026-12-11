@@ -56,7 +56,7 @@ const NotFound = ({
 
         <motion.h1
           variants={fade}
-          className="mx-auto mt-5 max-w-xl break-words font-['Lora',serif] text-3xl font-normal leading-[1.2] tracking-[-0.01em] text-[#11117C] sm:text-4xl lg:text-[42px]"
+          className="mx-auto mt-5 max-w-xl wrap-break-word font-['Lora',serif] text-3xl font-normal leading-[1.2] tracking-[-0.01em] text-[#11117C] sm:text-4xl lg:text-[42px]"
         >
           {title}
         </motion.h1>

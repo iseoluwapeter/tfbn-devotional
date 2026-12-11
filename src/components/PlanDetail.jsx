@@ -65,6 +65,10 @@ export default function PlanDetail() {
     };
   }, [slug]);
 
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, []);
+
   if (loading) {
     return (
       <div className="min-h-screen bg-[#FAF8F3] font-[Poppins]">
@@ -115,7 +119,7 @@ export default function PlanDetail() {
   return (
     <div className="min-h-screen bg-[#FAF8F3] font-[Poppins] text-gray-800">
       {/* Header */}
-      <section className="bg-[#11117C]/[0.06]">
+      <section className="bg-[#11117C]/6">
         <div className="mx-auto max-w-5xl px-6 pb-14 pt-10">
           <Link
             to="/plans"
@@ -214,7 +218,7 @@ export default function PlanDetail() {
       </section>
 
       {/* Encouragement band */}
-      <section className="bg-[#11117C]/[0.06]">
+      <section className="bg-[#11117C]/6">
         <div className="mx-auto max-w-5xl px-6 py-14 text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#11117C]">
             Start small. Return often.
