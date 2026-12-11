@@ -94,7 +94,7 @@ const PlanList = ({ plans, onEdit, onDelete, onTogglePublish }) => {
 
   return (
     <div className="overflow-x-auto rounded-md border border-gray-200">
-      <table className="w-full min-w-[720px] text-left text-sm">
+      <table className="w-full min-w-180 text-left text-sm">
         <thead className="bg-[#ECECF5] text-[11px] uppercase tracking-wider text-[#11117C]">
           <tr>
             <th className="px-4 py-3 font-medium">Plan</th>
@@ -156,7 +156,7 @@ const PlanList = ({ plans, onEdit, onDelete, onTogglePublish }) => {
                   </button>
                   <button
                     type="button"
-                    className={`${iconBtn} hover:!bg-red-50 !text-red-600`}
+                    className={`${iconBtn} hover:bg-red-50! text-red-600!`}
                     onClick={() => onDelete(plan)}
                     aria-label={`Delete ${plan.title}`}
                   >
@@ -645,7 +645,7 @@ const PlanForm = ({ planId, categories, onSaved, onCancel }) => {
                 </button>
                 <button
                   type="button"
-                  className={`${iconBtn} hover:!bg-red-50 !text-red-600`}
+                  className={`${iconBtn} hover:bg-red-50! text-red-600!`}
                   onClick={() => removeDay(day.key)}
                   aria-label="Remove day"
                 >

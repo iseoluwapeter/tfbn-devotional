@@ -27,7 +27,7 @@ const NavContent = ({ onNavigate }) => {
   const handleLogout = async () => {
     await supabase.auth.signOut();
     onNavigate?.();
-    navigate("/login"); // adjust to your login route
+    navigate("/login");
   };
 
   return (
