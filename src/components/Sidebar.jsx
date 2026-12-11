@@ -1,14 +1,24 @@
 import React, { useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { FiGrid, FiBookOpen, FiLogOut, FiMenu, FiX } from "react-icons/fi";
+import {
+  FiGrid,
+  FiBookOpen,
+  FiLogOut,
+  FiMenu,
+  FiX,
+  FiList,
+  FiTag,
+} from "react-icons/fi";
 import { supabase } from "./supabaseClient";
-import { logo } from "../assets";
+// import { logo } from "../assets";
 import { Logo_white } from "../assets";
 
 const links = [
   { to: "/admin", label: "Dashboard", icon: FiGrid, end: true },
   { to: "/admin/devotionals", label: "Devotionals", icon: FiBookOpen },
+  { to: "/admin/readingplans", label: "Reading Plans", icon: FiList },
+  { to: "/admin/promotions", label: "Promotions", icon: FiTag },
 ]; // adjust paths to your routes
 
 const NavContent = ({ onNavigate }) => {
@@ -22,8 +32,12 @@ const NavContent = ({ onNavigate }) => {
 
   return (
     <div className="flex h-full flex-col">
-      <div className="px-6 pb-8 pt-8">
-        <img src={Logo_white} alt="thefaithlifebn" />
+      <div className="px-6 pb-5 pt-8">
+        <img
+          src={Logo_white}
+          alt="FaithLife Logo"
+          style={{ width: "80px", height: "auto" }}
+        />
         {/* <p className="mt-2 text-sm text-blue-200">Admin</p> */}
       </div>
 
@@ -85,7 +99,11 @@ const Sidebar = () => {
       <header
         className={`fixed inset-x-0 top-0 z-30 flex h-16 items-center justify-between px-4 lg:hidden ${bg}`}
       >
-        <img src={Logo_white} alt="" />
+        <img
+          src={Logo_white}
+          alt="FaithLife Logo"
+          style={{ width: "40px", height: "auto" }}
+        />
         <button
           onClick={() => setOpen(true)}
           aria-label="Open menu"

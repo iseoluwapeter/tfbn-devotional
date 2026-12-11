@@ -15,6 +15,11 @@ import AdminDashboard from "./pages/Admin/AdminDashboard";
 import OurStory from "./pages/OurStory";
 import Contact from "./pages/Contact";
 import Give from "./pages/Give";
+import ReadingPlans from "./pages/ReadingPlans";
+import AdminReadingPlan from "./pages/Admin/AdminReadingPlan";
+import PlanDetail from "./components/PlanDetail";
+import PlanDay from "./components/PlanDay";
+import AdminPromotions from "./pages/Admin/AdminPromotions";
 
 const App = () => {
   return (
@@ -28,6 +33,9 @@ const App = () => {
           <Route path="/what-we-believe" element={<OurStory />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/donate" element={<Give />} />
+          <Route path="/plans" element={<ReadingPlans />} />
+          <Route path="/plans/:slug" element={<PlanDetail />} />
+          <Route path="/plans/:slug/day/:day" element={<PlanDay />} />
         </Route>
 
         <Route element={<Layout />}>
@@ -44,6 +52,24 @@ const App = () => {
             element={
               <ProtectedRoute>
                 <AdminDashboard />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/admin/readingplans"
+            element={
+              <ProtectedRoute>
+                <AdminReadingPlan />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/admin/promotions"
+            element={
+              <ProtectedRoute>
+                <AdminPromotions />
               </ProtectedRoute>
             }
           />

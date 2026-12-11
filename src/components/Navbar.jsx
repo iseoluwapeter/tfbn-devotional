@@ -47,7 +47,7 @@ const Navbar = () => {
       {/* Flex on mobile (logo left, toggle right); 3-column grid from md up */}
       <nav
         aria-label="Main"
-        className="mx-auto flex h-16 max-w-360 items-center justify-between px-5 sm:px-8 md:grid md:h-24 md:grid-cols-[1fr_auto_1fr] md:px-12"
+        className="mx-auto flex h-18 max-w-360 items-center justify-between px-5 sm:px-8 md:grid md:h-24 md:grid-cols-[1fr_auto_1fr] md:px-12"
       >
         {/* logo (left) */}
         <a
@@ -58,7 +58,7 @@ const Navbar = () => {
           <img
             src={logo}
             alt="faithlifebn"
-            className="h-8 w-auto sm:h-9 md:h-10"
+            className="h-13 w-auto sm:h-13 md:h-16"
           />
         </a>
 

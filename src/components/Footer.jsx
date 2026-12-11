@@ -8,12 +8,7 @@ import {
 } from "react-icons/fa6";
 import { logo } from "../assets";
 
-/* ------------------------------------------------------------------
-   Brand links: fill these in with the real URLs.
-   - Any social with an empty href is hidden automatically.
-   - If TELEGRAM_URL is empty, "Sermons & Teachings" falls back to /teachings.
-------------------------------------------------------------------- */
-const TELEGRAM_URL = "https://t.me/faithlifebn"; // e.g. https://t.me/yourchannel
+const TELEGRAM_URL = "https://t.me/faithlifebn";
 const INSTAGRAM_URL = "https://instagram.com/faithlifebn";
 const FACEBOOK_URL = "https://facebook.com/faithlifebn";
 const YOUTUBE_URL = "https://youtube.com/faithlifebn";
@@ -30,20 +25,20 @@ const defaultColumns = [
   {
     heading: "Explore",
     links: [
-      { label: "Daily devotionals", href: "/" },
-      { label: "Reading plans", href: "/" },
-      {
-        label: "Sermons & Teachings",
-        href: TELEGRAM_URL || "/teachings",
-        external: Boolean(TELEGRAM_URL),
-      },
+      { label: "Daily devotionals", href: "/archive" },
+      { label: "Reading plans", href: "/plans" },
+      // {
+      //   label: "Sermons & Teachings",
+      //   href: TELEGRAM_URL || "/teachings",
+      //   external: Boolean(TELEGRAM_URL),
+      // },
     ],
   },
   {
-    heading: "About TFBN",
+    heading: "About Faithlife Devotional",
     links: [
       // { label: "Our story", href: "/our-story" },
-      { label: "What we believe", href: "/what-we-believe" },
+      // { label: "What we believe", href: "/what-we-believe" },
       { label: "Get in touch", href: "/contact" },
     ],
   },
@@ -60,9 +55,9 @@ const linkClass =
 const externalProps = { target: "_blank", rel: "noopener noreferrer" };
 
 const Footer = ({
-  brandName = "TFBN",
+  brandName = "FAITHLIFE DEVOTIONAL",
   tagline = "A quiet place to grow closer to God.",
-  motto = "Rooted in grace, growing in faith.",
+  motto = "Rooted in Faith, Strengthened By Grace.",
   columns = defaultColumns,
   socials = socialLinks,
   legalLinks = defaultLegal,
