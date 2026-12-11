@@ -3,7 +3,7 @@ import { logo } from "../assets";
 
 const links = [
   { label: "Today’s devotional", href: "/devotional-today" },
-  // { label: "Reading plans", href: "/reading-plans" },
+  { label: "Reading plans", href: "/plans" },
   { label: "Archive", href: "/archive" },
 ];
 const donate = { label: "Donate", href: "/donate" };

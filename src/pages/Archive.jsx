@@ -100,7 +100,7 @@ const useArchive = () => {
 
 /* ───────── page ───────── */
 
-const Archive = ({ todayHref = "/" }) => {
+const Archive = ({ todayHref = "/devotional-today" }) => {
   const { devotionals, loading, error } = useArchive();
 
   useEffect(() => {

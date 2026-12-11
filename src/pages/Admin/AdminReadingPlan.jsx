@@ -1024,9 +1024,6 @@ const AdminReadingPlan = () => {
         {/* Header */}
         <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#11117C]">
-              Admin
-            </p>
             <h1 className="mt-3 font-['Lora',serif] text-4xl font-normal text-[#11117C]">
               {view === "form"
                 ? editingId

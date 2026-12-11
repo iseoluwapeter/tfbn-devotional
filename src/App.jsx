@@ -20,6 +20,7 @@ import AdminReadingPlan from "./pages/Admin/AdminReadingPlan";
 import PlanDetail from "./components/PlanDetail";
 import PlanDay from "./components/PlanDay";
 import AdminPromotions from "./pages/Admin/AdminPromotions";
+import NotFound from "./components/NotFound";
 
 const App = () => {
   return (
@@ -36,6 +37,7 @@ const App = () => {
           <Route path="/plans" element={<ReadingPlans />} />
           <Route path="/plans/:slug" element={<PlanDetail />} />
           <Route path="/plans/:slug/day/:day" element={<PlanDay />} />
+          <Route path="*" element={<NotFound />} />
         </Route>
 
         <Route element={<Layout />}>
